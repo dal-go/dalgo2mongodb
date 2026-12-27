@@ -21,11 +21,11 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go test -coverpkg=./... -coverprofile="${{ runner.temp }}/go-coverage.out" -race -count=1 ./...
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017/dalgo_mongo_test
       - name: Enforce Go statement coverage
         uses: sneat-co/cicd/actions/check-go-coverage@bc0a0e07e6506cce293f0709bd7d2d9cb49f0155
         with:
           profile: ${{ runner.temp }}/go-coverage.out
           minimum: '113/198'
-        env:
-          MONGODB_TEST_URI: mongodb://127.0.0.1:27017/dalgo_mongo_test
       - run: go vet ./...
